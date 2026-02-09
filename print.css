@@ -1,0 +1,245 @@
+/* =========================
+   Yuque-like Print CSS
+   Layout: Narrow body + Wide blocks (code/table/img)
+   Code wrap: Option B (more natural)
+   ========================= */
+
+/* Page margins (A0 时建议稍大一点) */
+@page { margin: 18mm; }
+
+:root{
+  --bg:#ffffff;
+  --text:#111827;
+  --muted:#6b7280;
+  --border:#e5e7eb;
+  --border-strong:#d1d5db;
+  --link:#2563eb;
+
+  --code-bg:#f6f8fa;
+  --code-border:#e5e7eb;
+  --code-text:#111827;
+  --inline-code-bg:#f3f4f6;
+
+  --quote-bg:#f8fafc;
+  --quote-border:#cbd5e1;
+
+  --mark-bg:#fff4cc;
+
+  /* Layout knobs */
+  --body-max: 980px;     /* 正文窄栏宽度 */
+  --wide-max: 2200px;    /* 宽块上限：A0 可调到 2600/3200 */
+  --wide-vw: 92vw;       /* 宽块相对页面宽度 */
+}
+
+html, body { background: var(--bg); color: var(--text); }
+
+/* =========================
+   Narrow reading column (Yuque/Notion feel)
+   ========================= */
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",
+              "PingFang SC","Hiragino Sans GB","Microsoft YaHei",
+              "Noto Sans CJK SC",Arial,sans-serif;
+  font-size:14px;
+  line-height:1.75;
+
+  /* 窄栏居中 */
+  max-width: var(--body-max);
+  margin: 0 auto;
+  padding: 28px;
+
+  letter-spacing:.2px;
+}
+
+/* Links */
+a{ color:var(--link); text-decoration:none; }
+a:hover{ text-decoration:underline; }
+
+/* Headings */
+h1,h2,h3,h4,h5,h6{
+  font-weight:700;
+  line-height:1.25;
+  margin:1.2em 0 .5em;
+  letter-spacing:-.2px;
+  break-after:avoid-page;
+}
+h1{ font-size:28px; margin-top:.2em; }
+h2{
+  font-size:22px;
+  border-bottom:1px solid var(--border);
+  padding-bottom:6px;
+}
+h3{ font-size:18px; }
+h4{ font-size:16px; color:#0f172a; }
+h5,h6{ font-size:14px; color:var(--muted); }
+
+/* Paragraph & lists */
+p{ margin:.75em 0; }
+ul,ol{ padding-left:1.4em; margin:.75em 0; }
+li{ margin:.25em 0; }
+li > p{ margin:.25em 0; }
+
+/* HR */
+hr{
+  border:none;
+  border-top:1px solid var(--border);
+  margin:1.5em 0;
+}
+
+/* Blockquote */
+blockquote{
+  margin:1em 0;
+  padding:10px 14px;
+  background:var(--quote-bg);
+  border-left:4px solid var(--quote-border);
+  color:#334155;
+  border-radius:10px;
+  break-inside:avoid-page;
+}
+blockquote p{ margin:.4em 0; }
+
+/* Highlight */
+mark{
+  background:var(--mark-bg);
+  padding:0 .1em;
+  border-radius:6px;
+}
+
+/* =========================
+   Wide blocks: code / table / images
+   Make them wider than the narrow column (Notion-ish wide blocks)
+   ========================= */
+
+/* Helper: make a block element "wide" but still centered */
+.wide-block{
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(var(--wide-vw), var(--wide-max));
+  box-sizing: border-box;
+}
+
+/* Wide images */
+img{
+  max-width:100%;
+  height:auto;
+
+  border-radius:10px;
+  border:1px solid var(--border);
+  box-shadow:0 1px 0 rgba(0,0,0,.03);
+  break-inside:avoid-page;
+}
+
+/* If images are usually large diagrams, make them wide too */
+img{
+  /* Make images wide like Notion */
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(var(--wide-vw), var(--wide-max));
+  max-width: min(var(--wide-vw), var(--wide-max));
+  box-sizing: border-box;
+}
+
+/* Tables: make them wide */
+table{
+  width: 100%;
+  border-collapse:separate;
+  border-spacing:0;
+  margin:1em 0;
+  font-size:13px;
+
+  border:1px solid var(--border);
+  border-radius:12px;
+  overflow:hidden;
+  break-inside:avoid-page;
+
+  /* Wide */
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(var(--wide-vw), var(--wide-max));
+  box-sizing: border-box;
+}
+thead th{ background:#f9fafb; font-weight:600; }
+th,td{
+  padding:10px 12px;
+  border-bottom:1px solid var(--border);
+  border-right:1px solid var(--border);
+  vertical-align:top;
+}
+tr:last-child td{ border-bottom:none; }
+th:last-child, td:last-child{ border-right:none; }
+
+/* =========================
+   Code blocks: light + wide + wrap option B
+   ========================= */
+
+/* Code font */
+code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,
+              "Liberation Mono","Courier New",monospace;
+}
+
+/* Inline code */
+:not(pre) > code{
+  background:var(--inline-code-bg) !important;
+  color:#0f172a !important;
+  padding:.15em .4em;
+  border-radius:8px;
+  font-size:.95em;
+  border:1px solid rgba(17,24,39,.06);
+}
+
+/* Block code */
+pre, pre.hljs{
+  background:var(--code-bg) !important;
+  color:var(--code-text) !important;
+  border:1px solid var(--code-border);
+  padding:14px 16px;
+  border-radius:12px;
+
+  /* ✅ Wrap Option B */
+  white-space: pre-wrap;        /* keep newlines + allow wrap */
+  overflow-wrap: break-word;    /* wrap long segments at reasonable break points */
+  word-break: normal;           /* avoid aggressive char-level breaking */
+  overflow-x: hidden;           /* no horizontal scroll */
+
+  font-size:12.5px;
+  line-height:1.65;
+  margin:1em 0;
+  break-inside:avoid-page;
+
+  tab-size: 2;
+
+  /* Wide like Notion */
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(var(--wide-vw), var(--wide-max));
+  box-sizing: border-box;
+}
+
+/* Ensure pre > code inherits wrapping */
+pre code{
+  white-space: inherit;
+  overflow-wrap: inherit;
+  word-break: inherit;
+}
+
+/* highlight.js palette (light & calm) */
+.hljs{ background:transparent; color:#111827; }
+.hljs-comment,.hljs-quote{ color:#6b7280; font-style:italic; }
+.hljs-keyword,.hljs-selector-tag,.hljs-subst{ color:#7c3aed; font-weight:600; }
+.hljs-string,.hljs-title,.hljs-name,.hljs-type,.hljs-attribute,.hljs-symbol,.hljs-bullet,.hljs-addition{ color:#0f766e; }
+.hljs-number,.hljs-literal,.hljs-variable,.hljs-template-variable,.hljs-tag .hljs-attr{ color:#1d4ed8; }
+.hljs-section,.hljs-selector-id,.hljs-selector-class{ color:#b45309; font-weight:600; }
+.hljs-deletion{ color:#b91c1c; }
+.hljs-emphasis{ font-style:italic; }
+.hljs-strong{ font-weight:700; }
+
+/* Better page breaking */
+p, blockquote, pre, table, img { break-inside: avoid; }
+
+/* Optional manual page break */
+.page-break{ page-break-after: always; }

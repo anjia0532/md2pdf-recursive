@@ -1,0 +1,20 @@
+{
+  "name": "md2pdf-recursive",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "node md2pdf-yuque.js --in \"D:\\download\" --out \"D:\\pdf\" --css \"./print.css\" --concurrency 6 --format A1 --margin 14"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "fast-glob": "^3.3.3",
+    "highlight.js": "^11.11.1",
+    "markdown-it": "^14.1.0",
+    "markdown-it-anchor": "^9.2.0",
+    "minimist": "^1.2.8",
+    "puppeteer": "^24.37.2"
+  }
+}
