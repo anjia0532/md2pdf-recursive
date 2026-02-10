@@ -20,4 +20,9 @@ cd md2pdf-recursive
 npm i
 
 node md2pdf-yuque.js --in "D:\download" --out "D:\pdf" --css "./print.css" --concurrency 6 --format A1 --margin 14
+
+# or
+
+npm run md2pdf -- --in "D:\download" --out "D:\pdf" --css "./print.css" --concurrency 6 --format A1 --margin 14
+
 ```
